@@ -1,13 +1,13 @@
 # 基础知识
 位深度 BitDepth，PCM一般采用16
-动态范围DynamicRange = 20 Log10(A/A_FS) ， 16BD音频的幅度范围为[0, 65535]，对应的动态范围为(-96DBFS，0]
+动态范围DynamicRange = 20 Log10(A/A_FS) 
+16BD音频的幅度范围为[0, 65535]，对应的动态范围为(-96DBFS，0]
 现实世界的动态范围大约是(0,190db)，对应声压范围为(20*10^-6Pa, 2000Pa)，BD=32
 
 # 基础逻辑
 https://www.audiokinetic.com/zh/library/edge/?source=Help&id=understanding_hdr
 根据当前最响声音计算HDR窗口（窗口范围=输出设备的动态范围，约-96DB），然后将窗口映射到[-96, 0]，低于窗口最小响度的声音不可听见。
 动态调节时，AttackTime=0，ReleaseTime大于0
-![](C:\Users\yifei.wang\Desktop)
 
 # Wwise参数
 ## Threshold
