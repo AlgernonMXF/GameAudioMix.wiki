@@ -8,6 +8,7 @@
 https://www.audiokinetic.com/zh/library/edge/?source=Help&id=understanding_hdr
 根据当前最响声音计算HDR窗口（窗口范围=输出设备的动态范围，约-96DB），然后将窗口映射到[-96, 0]，低于窗口最小响度的声音不可听见。
 动态调节时，AttackTime=0，ReleaseTime大于0
+![下载](https://github.com/user-attachments/assets/0d28658e-8432-476c-8169-0464566eb979)
 
 # Wwise参数
 ## Threshold
