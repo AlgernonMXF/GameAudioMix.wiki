@@ -8,18 +8,22 @@
 https://www.audiokinetic.com/zh/library/edge/?source=Help&id=understanding_hdr
 根据当前最响声音计算HDR窗口（窗口范围=输出设备的动态范围，约-96DB），然后将窗口映射到[-96, 0]，低于窗口最小响度的声音不可听见。
 动态调节时，AttackTime=0，ReleaseTime大于0
-![下载](https://github.com/user-attachments/assets/0d28658e-8432-476c-8169-0464566eb979)
+![image](https://github.com/user-attachments/assets/484a5336-bbec-4e64-a70a-b4fca1e4b2d4)
 
 # Wwise参数
 ## Threshold
 用于定义音频信号在HDR处理中的响亮和安静部分。
 当出现超出Threshold的声音时，调整HDR滑动窗口对齐最大响度，窗口以外的声音不被听到。
 Threshold以内响度的最大音量：0 - Threhold + OriginalVolume
+![image](https://github.com/user-attachments/assets/ee9a30b8-0838-4ff3-af0a-369ff5dd0503)
+![image](https://github.com/user-attachments/assets/44c9a551-6e32-4f0d-937d-06eefbae3992)
 
 ## Ratio
 输入信号超出阈值时，输出信号的变化程度。
 用于保持相对动态范围的同时，恢复一些绝对动态范围。
 问题：会导致出现超出HDR Threshold的头部空间，需要小心失真。
+![image](https://github.com/user-attachments/assets/a2616cff-f3d0-4d0f-924d-2475e73fc813)
+![image](https://github.com/user-attachments/assets/c726ea07-7c4e-4b44-be1c-ee435a0c3dbd)
 
 ## Ballistics
 Attack:：瞬时
@@ -29,7 +33,12 @@ Release Time + Release Mode：自选
 不开启：根据一个音频的最大响度计算HDR窗口；开启：更细致，根据包络计算窗口。保存在sound的metadata中，Runtime时据此计算HDR窗口。
 应用场景：动态范围大的声音，比如枪声，爆炸声等（-96,0）
 Sensitivity：包络精度，越大越耗。每个sound根据其形状应该是需要不一样的精度，用在项目中时建议精度选择能够包裹住样本的最小数值。
+![image](https://github.com/user-attachments/assets/b27e2684-00b4-40cd-88ac-e76e019f0766)
+![image](https://github.com/user-attachments/assets/994adabc-71a1-453d-98d4-d64d12a51e92)
+![image](https://github.com/user-attachments/assets/d8c8591d-f7e1-4576-b4a0-ac2b1f7e6856)
 Active Range：声音峰值开始的分贝范围。还是针对动态范围大的声音，可将HDR窗口限制在响度大的部分。
+![image](https://github.com/user-attachments/assets/9aa02c92-15c7-43e6-803d-f9a73418deb0)
+![image](https://github.com/user-attachments/assets/948a020a-9e71-4e4f-8fd6-5714283da3ec)
 
 
 # Wwise实践注意事项（看完Wiki后的初步思考）
